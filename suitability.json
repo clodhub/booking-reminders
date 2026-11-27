@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "jobs": [
+    "booking-reminders"
+  ],
+  "profiles": [
+    {
+      "id": "any",
+      "load": {},
+      "cost": "none",
+      "regions": [
+        "any"
+      ],
+      "compliance": []
+    }
+  ],
+  "notes": "Runs on the customer's device; no provider is involved."
+}

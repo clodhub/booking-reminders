@@ -1,0 +1,36 @@
+{
+  "id": "com.clodhub.booking-reminders",
+  "name": "Booking reminders",
+  "kind": "component",
+  "status": "example",
+  "package": "pkg:clod/com.clodhub/booking-reminders",
+  "version": "0.1.0",
+  "ports": [
+    {
+      "id": "booking-reminders",
+      "name": "Booking reminders",
+      "direction": "output",
+      "kind": "interface",
+      "type": "com.clodhub/booking-reminders",
+      "version": "1.0.0"
+    }
+  ],
+  "settings": [
+    {
+      "id": "firstLeadMinutes",
+      "name": "Firstleadminutes",
+      "type": "number",
+      "required": false,
+      "secret": false,
+      "default": 1440
+    },
+    {
+      "id": "secondLeadMinutes",
+      "name": "Secondleadminutes",
+      "type": "number",
+      "required": false,
+      "secret": false,
+      "default": 120
+    }
+  ]
+}

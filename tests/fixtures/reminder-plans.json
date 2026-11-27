@@ -1,0 +1,967 @@
+{
+ "format": 1,
+ "description": "Reminder plans, settings and reminder ids that the TypeScript, Swift and Kotlin checks of booking-reminders all read. Instants are UTC.",
+ "plans": [
+  {
+   "name": "two confirmed bookings and both lead times, in time order",
+   "now": "2027-02-20T10:00:00.000Z",
+   "leadMinutes": [
+    1440,
+    120
+   ],
+   "bookings": [
+    {
+     "id": "6a1f00000000000000000003",
+     "status": "confirmed",
+     "startsAt": "2027-03-01T08:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000004",
+     "status": "confirmed",
+     "startsAt": "2027-02-25T16:30:00.000Z"
+    }
+   ],
+   "plan": [
+    {
+     "id": "booking-6a1f00000000000000000004-1440",
+     "bookingId": "6a1f00000000000000000004",
+     "minutes": 1440,
+     "at": "2027-02-24T16:30:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000004-120",
+     "bookingId": "6a1f00000000000000000004",
+     "minutes": 120,
+     "at": "2027-02-25T14:30:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000003-1440",
+     "bookingId": "6a1f00000000000000000003",
+     "minutes": 1440,
+     "at": "2027-02-28T08:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000003-120",
+     "bookingId": "6a1f00000000000000000003",
+     "minutes": 120,
+     "at": "2027-03-01T06:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "name": "a time already past is left out",
+   "now": "2027-02-28T09:00:00.000Z",
+   "leadMinutes": [
+    1440,
+    120
+   ],
+   "bookings": [
+    {
+     "id": "6a1f00000000000000000003",
+     "status": "confirmed",
+     "startsAt": "2027-03-01T08:00:00.000Z"
+    }
+   ],
+   "plan": [
+    {
+     "id": "booking-6a1f00000000000000000003-120",
+     "bookingId": "6a1f00000000000000000003",
+     "minutes": 120,
+     "at": "2027-03-01T06:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "name": "a time equal to now counts as past",
+   "now": "2027-02-28T08:00:00.000Z",
+   "leadMinutes": [
+    1440,
+    120
+   ],
+   "bookings": [
+    {
+     "id": "6a1f00000000000000000003",
+     "status": "confirmed",
+     "startsAt": "2027-03-01T08:00:00.000Z"
+    }
+   ],
+   "plan": [
+    {
+     "id": "booking-6a1f00000000000000000003-120",
+     "bookingId": "6a1f00000000000000000003",
+     "minutes": 120,
+     "at": "2027-03-01T06:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "name": "only confirmed bookings get reminders",
+   "now": "2027-02-20T10:00:00.000Z",
+   "leadMinutes": [
+    120
+   ],
+   "bookings": [
+    {
+     "id": "6a1f00000000000000000005",
+     "status": "pending",
+     "startsAt": "2027-03-01T08:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000006",
+     "status": "cancelled",
+     "startsAt": "2027-03-01T08:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000007",
+     "status": "expired",
+     "startsAt": "2027-03-01T08:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000008",
+     "status": "confirmed",
+     "startsAt": "2027-03-01T08:00:00.000Z"
+    }
+   ],
+   "plan": [
+    {
+     "id": "booking-6a1f00000000000000000008-120",
+     "bookingId": "6a1f00000000000000000008",
+     "minutes": 120,
+     "at": "2027-03-01T06:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "name": "a booking that has started gets none",
+   "now": "2027-03-01T08:30:00.000Z",
+   "leadMinutes": [
+    1440,
+    120
+   ],
+   "bookings": [
+    {
+     "id": "6a1f00000000000000000003",
+     "status": "confirmed",
+     "startsAt": "2027-03-01T08:00:00.000Z"
+    }
+   ],
+   "plan": []
+  },
+  {
+   "name": "a booking id given twice counts once, the first",
+   "now": "2027-02-20T10:00:00.000Z",
+   "leadMinutes": [
+    120
+   ],
+   "bookings": [
+    {
+     "id": "6a1f00000000000000000003",
+     "status": "confirmed",
+     "startsAt": "2027-03-01T08:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000003",
+     "status": "confirmed",
+     "startsAt": "2027-02-25T16:30:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000004",
+     "status": "cancelled",
+     "startsAt": "2027-02-25T16:30:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000004",
+     "status": "confirmed",
+     "startsAt": "2027-02-25T16:30:00.000Z"
+    }
+   ],
+   "plan": [
+    {
+     "id": "booking-6a1f00000000000000000003-120",
+     "bookingId": "6a1f00000000000000000003",
+     "minutes": 120,
+     "at": "2027-03-01T06:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "name": "reminders at the same moment go in id order",
+   "now": "2027-02-20T10:00:00.000Z",
+   "leadMinutes": [
+    1440,
+    120
+   ],
+   "bookings": [
+    {
+     "id": "6a1f00000000000000000010",
+     "status": "confirmed",
+     "startsAt": "2027-03-01T08:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000009",
+     "status": "confirmed",
+     "startsAt": "2027-03-01T08:00:00.000Z"
+    },
+    {
+     "id": "6a1f0000000000000000000a",
+     "status": "confirmed",
+     "startsAt": "2027-02-28T06:00:00.000Z"
+    }
+   ],
+   "plan": [
+    {
+     "id": "booking-6a1f0000000000000000000a-1440",
+     "bookingId": "6a1f0000000000000000000a",
+     "minutes": 1440,
+     "at": "2027-02-27T06:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000000a-120",
+     "bookingId": "6a1f0000000000000000000a",
+     "minutes": 120,
+     "at": "2027-02-28T04:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000009-1440",
+     "bookingId": "6a1f00000000000000000009",
+     "minutes": 1440,
+     "at": "2027-02-28T08:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000010-1440",
+     "bookingId": "6a1f00000000000000000010",
+     "minutes": 1440,
+     "at": "2027-02-28T08:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000009-120",
+     "bookingId": "6a1f00000000000000000009",
+     "minutes": 120,
+     "at": "2027-03-01T06:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000010-120",
+     "bookingId": "6a1f00000000000000000010",
+     "minutes": 120,
+     "at": "2027-03-01T06:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "name": "a lead time given twice counts once",
+   "now": "2027-02-20T10:00:00.000Z",
+   "leadMinutes": [
+    120,
+    120
+   ],
+   "bookings": [
+    {
+     "id": "6a1f00000000000000000003",
+     "status": "confirmed",
+     "startsAt": "2027-03-01T08:00:00.000Z"
+    }
+   ],
+   "plan": [
+    {
+     "id": "booking-6a1f00000000000000000003-120",
+     "bookingId": "6a1f00000000000000000003",
+     "minutes": 120,
+     "at": "2027-03-01T06:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "name": "no lead times, no reminders",
+   "now": "2027-02-20T10:00:00.000Z",
+   "leadMinutes": [],
+   "bookings": [
+    {
+     "id": "6a1f00000000000000000003",
+     "status": "confirmed",
+     "startsAt": "2027-03-01T08:00:00.000Z"
+    }
+   ],
+   "plan": []
+  },
+  {
+   "name": "no bookings, no reminders",
+   "now": "2027-02-20T10:00:00.000Z",
+   "leadMinutes": [
+    1440,
+    120
+   ],
+   "bookings": [],
+   "plan": []
+  },
+  {
+   "name": "only the soonest 60 of 62 reminders",
+   "now": "2027-02-20T10:00:00.000Z",
+   "leadMinutes": [
+    120,
+    1440
+   ],
+   "bookings": [
+    {
+     "id": "6a1f00000000000000000083",
+     "status": "confirmed",
+     "startsAt": "2027-03-31T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000082",
+     "status": "confirmed",
+     "startsAt": "2027-03-30T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000081",
+     "status": "confirmed",
+     "startsAt": "2027-03-29T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000080",
+     "status": "confirmed",
+     "startsAt": "2027-03-28T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f0000000000000000007f",
+     "status": "confirmed",
+     "startsAt": "2027-03-27T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f0000000000000000007e",
+     "status": "confirmed",
+     "startsAt": "2027-03-26T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f0000000000000000007d",
+     "status": "confirmed",
+     "startsAt": "2027-03-25T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f0000000000000000007c",
+     "status": "confirmed",
+     "startsAt": "2027-03-24T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f0000000000000000007b",
+     "status": "confirmed",
+     "startsAt": "2027-03-23T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f0000000000000000007a",
+     "status": "confirmed",
+     "startsAt": "2027-03-22T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000079",
+     "status": "confirmed",
+     "startsAt": "2027-03-21T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000078",
+     "status": "confirmed",
+     "startsAt": "2027-03-20T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000077",
+     "status": "confirmed",
+     "startsAt": "2027-03-19T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000076",
+     "status": "confirmed",
+     "startsAt": "2027-03-18T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000075",
+     "status": "confirmed",
+     "startsAt": "2027-03-17T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000074",
+     "status": "confirmed",
+     "startsAt": "2027-03-16T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000073",
+     "status": "confirmed",
+     "startsAt": "2027-03-15T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000072",
+     "status": "confirmed",
+     "startsAt": "2027-03-14T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000071",
+     "status": "confirmed",
+     "startsAt": "2027-03-13T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000070",
+     "status": "confirmed",
+     "startsAt": "2027-03-12T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f0000000000000000006f",
+     "status": "confirmed",
+     "startsAt": "2027-03-11T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f0000000000000000006e",
+     "status": "confirmed",
+     "startsAt": "2027-03-10T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f0000000000000000006d",
+     "status": "confirmed",
+     "startsAt": "2027-03-09T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f0000000000000000006c",
+     "status": "confirmed",
+     "startsAt": "2027-03-08T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f0000000000000000006b",
+     "status": "confirmed",
+     "startsAt": "2027-03-07T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f0000000000000000006a",
+     "status": "confirmed",
+     "startsAt": "2027-03-06T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000069",
+     "status": "confirmed",
+     "startsAt": "2027-03-05T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000068",
+     "status": "confirmed",
+     "startsAt": "2027-03-04T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000067",
+     "status": "confirmed",
+     "startsAt": "2027-03-03T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000066",
+     "status": "confirmed",
+     "startsAt": "2027-03-02T09:00:00.000Z"
+    },
+    {
+     "id": "6a1f00000000000000000065",
+     "status": "confirmed",
+     "startsAt": "2027-03-01T09:00:00.000Z"
+    }
+   ],
+   "plan": [
+    {
+     "id": "booking-6a1f00000000000000000065-1440",
+     "bookingId": "6a1f00000000000000000065",
+     "minutes": 1440,
+     "at": "2027-02-28T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000065-120",
+     "bookingId": "6a1f00000000000000000065",
+     "minutes": 120,
+     "at": "2027-03-01T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000066-1440",
+     "bookingId": "6a1f00000000000000000066",
+     "minutes": 1440,
+     "at": "2027-03-01T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000066-120",
+     "bookingId": "6a1f00000000000000000066",
+     "minutes": 120,
+     "at": "2027-03-02T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000067-1440",
+     "bookingId": "6a1f00000000000000000067",
+     "minutes": 1440,
+     "at": "2027-03-02T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000067-120",
+     "bookingId": "6a1f00000000000000000067",
+     "minutes": 120,
+     "at": "2027-03-03T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000068-1440",
+     "bookingId": "6a1f00000000000000000068",
+     "minutes": 1440,
+     "at": "2027-03-03T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000068-120",
+     "bookingId": "6a1f00000000000000000068",
+     "minutes": 120,
+     "at": "2027-03-04T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000069-1440",
+     "bookingId": "6a1f00000000000000000069",
+     "minutes": 1440,
+     "at": "2027-03-04T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000069-120",
+     "bookingId": "6a1f00000000000000000069",
+     "minutes": 120,
+     "at": "2027-03-05T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000006a-1440",
+     "bookingId": "6a1f0000000000000000006a",
+     "minutes": 1440,
+     "at": "2027-03-05T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000006a-120",
+     "bookingId": "6a1f0000000000000000006a",
+     "minutes": 120,
+     "at": "2027-03-06T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000006b-1440",
+     "bookingId": "6a1f0000000000000000006b",
+     "minutes": 1440,
+     "at": "2027-03-06T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000006b-120",
+     "bookingId": "6a1f0000000000000000006b",
+     "minutes": 120,
+     "at": "2027-03-07T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000006c-1440",
+     "bookingId": "6a1f0000000000000000006c",
+     "minutes": 1440,
+     "at": "2027-03-07T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000006c-120",
+     "bookingId": "6a1f0000000000000000006c",
+     "minutes": 120,
+     "at": "2027-03-08T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000006d-1440",
+     "bookingId": "6a1f0000000000000000006d",
+     "minutes": 1440,
+     "at": "2027-03-08T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000006d-120",
+     "bookingId": "6a1f0000000000000000006d",
+     "minutes": 120,
+     "at": "2027-03-09T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000006e-1440",
+     "bookingId": "6a1f0000000000000000006e",
+     "minutes": 1440,
+     "at": "2027-03-09T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000006e-120",
+     "bookingId": "6a1f0000000000000000006e",
+     "minutes": 120,
+     "at": "2027-03-10T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000006f-1440",
+     "bookingId": "6a1f0000000000000000006f",
+     "minutes": 1440,
+     "at": "2027-03-10T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000006f-120",
+     "bookingId": "6a1f0000000000000000006f",
+     "minutes": 120,
+     "at": "2027-03-11T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000070-1440",
+     "bookingId": "6a1f00000000000000000070",
+     "minutes": 1440,
+     "at": "2027-03-11T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000070-120",
+     "bookingId": "6a1f00000000000000000070",
+     "minutes": 120,
+     "at": "2027-03-12T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000071-1440",
+     "bookingId": "6a1f00000000000000000071",
+     "minutes": 1440,
+     "at": "2027-03-12T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000071-120",
+     "bookingId": "6a1f00000000000000000071",
+     "minutes": 120,
+     "at": "2027-03-13T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000072-1440",
+     "bookingId": "6a1f00000000000000000072",
+     "minutes": 1440,
+     "at": "2027-03-13T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000072-120",
+     "bookingId": "6a1f00000000000000000072",
+     "minutes": 120,
+     "at": "2027-03-14T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000073-1440",
+     "bookingId": "6a1f00000000000000000073",
+     "minutes": 1440,
+     "at": "2027-03-14T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000073-120",
+     "bookingId": "6a1f00000000000000000073",
+     "minutes": 120,
+     "at": "2027-03-15T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000074-1440",
+     "bookingId": "6a1f00000000000000000074",
+     "minutes": 1440,
+     "at": "2027-03-15T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000074-120",
+     "bookingId": "6a1f00000000000000000074",
+     "minutes": 120,
+     "at": "2027-03-16T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000075-1440",
+     "bookingId": "6a1f00000000000000000075",
+     "minutes": 1440,
+     "at": "2027-03-16T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000075-120",
+     "bookingId": "6a1f00000000000000000075",
+     "minutes": 120,
+     "at": "2027-03-17T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000076-1440",
+     "bookingId": "6a1f00000000000000000076",
+     "minutes": 1440,
+     "at": "2027-03-17T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000076-120",
+     "bookingId": "6a1f00000000000000000076",
+     "minutes": 120,
+     "at": "2027-03-18T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000077-1440",
+     "bookingId": "6a1f00000000000000000077",
+     "minutes": 1440,
+     "at": "2027-03-18T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000077-120",
+     "bookingId": "6a1f00000000000000000077",
+     "minutes": 120,
+     "at": "2027-03-19T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000078-1440",
+     "bookingId": "6a1f00000000000000000078",
+     "minutes": 1440,
+     "at": "2027-03-19T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000078-120",
+     "bookingId": "6a1f00000000000000000078",
+     "minutes": 120,
+     "at": "2027-03-20T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000079-1440",
+     "bookingId": "6a1f00000000000000000079",
+     "minutes": 1440,
+     "at": "2027-03-20T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000079-120",
+     "bookingId": "6a1f00000000000000000079",
+     "minutes": 120,
+     "at": "2027-03-21T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000007a-1440",
+     "bookingId": "6a1f0000000000000000007a",
+     "minutes": 1440,
+     "at": "2027-03-21T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000007a-120",
+     "bookingId": "6a1f0000000000000000007a",
+     "minutes": 120,
+     "at": "2027-03-22T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000007b-1440",
+     "bookingId": "6a1f0000000000000000007b",
+     "minutes": 1440,
+     "at": "2027-03-22T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000007b-120",
+     "bookingId": "6a1f0000000000000000007b",
+     "minutes": 120,
+     "at": "2027-03-23T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000007c-1440",
+     "bookingId": "6a1f0000000000000000007c",
+     "minutes": 1440,
+     "at": "2027-03-23T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000007c-120",
+     "bookingId": "6a1f0000000000000000007c",
+     "minutes": 120,
+     "at": "2027-03-24T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000007d-1440",
+     "bookingId": "6a1f0000000000000000007d",
+     "minutes": 1440,
+     "at": "2027-03-24T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000007d-120",
+     "bookingId": "6a1f0000000000000000007d",
+     "minutes": 120,
+     "at": "2027-03-25T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000007e-1440",
+     "bookingId": "6a1f0000000000000000007e",
+     "minutes": 1440,
+     "at": "2027-03-25T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000007e-120",
+     "bookingId": "6a1f0000000000000000007e",
+     "minutes": 120,
+     "at": "2027-03-26T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000007f-1440",
+     "bookingId": "6a1f0000000000000000007f",
+     "minutes": 1440,
+     "at": "2027-03-26T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f0000000000000000007f-120",
+     "bookingId": "6a1f0000000000000000007f",
+     "minutes": 120,
+     "at": "2027-03-27T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000080-1440",
+     "bookingId": "6a1f00000000000000000080",
+     "minutes": 1440,
+     "at": "2027-03-27T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000080-120",
+     "bookingId": "6a1f00000000000000000080",
+     "minutes": 120,
+     "at": "2027-03-28T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000081-1440",
+     "bookingId": "6a1f00000000000000000081",
+     "minutes": 1440,
+     "at": "2027-03-28T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000081-120",
+     "bookingId": "6a1f00000000000000000081",
+     "minutes": 120,
+     "at": "2027-03-29T07:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000082-1440",
+     "bookingId": "6a1f00000000000000000082",
+     "minutes": 1440,
+     "at": "2027-03-29T09:00:00.000Z"
+    },
+    {
+     "id": "booking-6a1f00000000000000000082-120",
+     "bookingId": "6a1f00000000000000000082",
+     "minutes": 120,
+     "at": "2027-03-30T07:00:00.000Z"
+    }
+   ]
+  }
+ ],
+ "settings": [
+  {
+   "name": "nothing given takes the defaults",
+   "raw": {},
+   "settings": {
+    "firstLeadMinutes": 1440,
+    "secondLeadMinutes": 120
+   },
+   "leadMinutes": [
+    1440,
+    120
+   ]
+  },
+  {
+   "name": "the source before installation takes the defaults",
+   "raw": {
+    "firstLeadMinutes": "{{firstLeadMinutes}}",
+    "secondLeadMinutes": "{{secondLeadMinutes}}"
+   },
+   "settings": {
+    "firstLeadMinutes": 1440,
+    "secondLeadMinutes": 120
+   },
+   "leadMinutes": [
+    1440,
+    120
+   ]
+  },
+  {
+   "name": "two days ahead only",
+   "raw": {
+    "firstLeadMinutes": "2880",
+    "secondLeadMinutes": "0"
+   },
+   "settings": {
+    "firstLeadMinutes": 2880,
+    "secondLeadMinutes": 0
+   },
+   "leadMinutes": [
+    2880
+   ]
+  },
+  {
+   "name": "the second first",
+   "raw": {
+    "firstLeadMinutes": "60",
+    "secondLeadMinutes": "1440"
+   },
+   "settings": {
+    "firstLeadMinutes": 60,
+    "secondLeadMinutes": 1440
+   },
+   "leadMinutes": [
+    60,
+    1440
+   ]
+  },
+  {
+   "name": "the same twice",
+   "raw": {
+    "firstLeadMinutes": "60",
+    "secondLeadMinutes": "60"
+   },
+   "settings": {
+    "firstLeadMinutes": 60,
+    "secondLeadMinutes": 60
+   },
+   "leadMinutes": [
+    60
+   ]
+  },
+  {
+   "name": "both off",
+   "raw": {
+    "firstLeadMinutes": "0",
+    "secondLeadMinutes": "0"
+   },
+   "settings": {
+    "firstLeadMinutes": 0,
+    "secondLeadMinutes": 0
+   },
+   "leadMinutes": []
+  },
+  {
+   "name": "the longest lead time",
+   "raw": {
+    "firstLeadMinutes": "40320"
+   },
+   "settings": {
+    "firstLeadMinutes": 40320,
+    "secondLeadMinutes": 120
+   },
+   "leadMinutes": [
+    40320,
+    120
+   ]
+  },
+  {
+   "name": "over four weeks is refused",
+   "raw": {
+    "firstLeadMinutes": "40321"
+   },
+   "settings": null
+  },
+  {
+   "name": "a negative number is refused",
+   "raw": {
+    "secondLeadMinutes": "-1"
+   },
+   "settings": null
+  },
+  {
+   "name": "a fraction is refused",
+   "raw": {
+    "firstLeadMinutes": "1.5"
+   },
+   "settings": null
+  },
+  {
+   "name": "a word is refused",
+   "raw": {
+    "secondLeadMinutes": "soon"
+   },
+   "settings": null
+  }
+ ],
+ "reminderIds": [
+  [
+   "6a1f00000000000000000003",
+   1440,
+   "booking-6a1f00000000000000000003-1440"
+  ],
+  [
+   "G4HR",
+   120,
+   "booking-G4HR-120"
+  ],
+  [
+   "a-b",
+   40320,
+   "booking-a-b-40320"
+  ]
+ ]
+}

@@ -1,0 +1,451 @@
+{
+  "name": "booking-reminders",
+  "version": "0.1.0",
+  "sourceRevision": "219d7dc979278f850fe0efd83c5e11eee26c3217",
+  "title": "Booking reminders",
+  "description": "Local notifications before each booking on iPhone, iPad, Mac and Android, with no server: one reminder plan written in TypeScript, Swift and Kotlin against shared fixtures, and each platform's own scheduler.",
+  "facilities": [
+    {
+      "id": "booking-reminders",
+      "description": "The reminders a customer's confirmed bookings need, scheduled as local notifications and removed when a booking is cancelled"
+    }
+  ],
+  "provides": [
+    {
+      "id": "booking-reminders",
+      "type": "com.clodhub/booking-reminders",
+      "version": "1.0.0",
+      "path": "interfaces/booking-reminders.json"
+    }
+  ],
+  "requires": [],
+  "collect": [
+    {
+      "id": "firstLeadMinutes",
+      "type": "integer",
+      "grammar": "integer",
+      "required": false,
+      "secret": false,
+      "default": 1440
+    },
+    {
+      "id": "secondLeadMinutes",
+      "type": "integer",
+      "grammar": "integer",
+      "required": false,
+      "secret": false,
+      "default": 120
+    }
+  ],
+  "dependencies": [],
+  "tools": {
+    "node": "26.5",
+    "python3": "3.12",
+    "swiftc": "6.4",
+    "xcrun": "72",
+    "gradle": "9.5",
+    "java": "26.0",
+    "sdkmanager": "22.0"
+  },
+  "suites": [
+    {
+      "id": "web",
+      "argv": [
+        "node",
+        "--test",
+        "tests/web.test.ts"
+      ],
+      "tools": {
+        "node": "26.5"
+      },
+      "scope": "required-local",
+      "fixtures": [
+        "examples/consumer.ts",
+        "tests/fixtures/reminder-plans.json",
+        "tests/render.ts"
+      ]
+    },
+    {
+      "id": "apple",
+      "argv": [
+        "python3",
+        "tests/native.py",
+        "apple"
+      ],
+      "tools": {
+        "python3": "3.12",
+        "swiftc": "6.4",
+        "xcrun": "72"
+      },
+      "scope": "platform",
+      "fixtures": [
+        "tests/apple/main.swift",
+        "tests/fixtures/reminder-plans.json"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "android",
+      "argv": [
+        "python3",
+        "tests/native.py",
+        "android"
+      ],
+      "tools": {
+        "python3": "3.12",
+        "gradle": "9.5",
+        "java": "26.0",
+        "sdkmanager": "22.0"
+      },
+      "scope": "platform",
+      "fixtures": [
+        "tests/android/Main.kt",
+        "tests/android/Json.kt",
+        "tests/android/gradle/build.gradle.kts",
+        "tests/android/gradle/settings.gradle.kts",
+        "tests/fixtures/reminder-plans.json"
+      ],
+      "network": true,
+      "timeoutSeconds": 900
+    }
+  ],
+  "platforms": [
+    "android",
+    "apple",
+    "web"
+  ],
+  "templates": [
+    "implementation/android/src/main/java/com/clodhub/reminders/Settings.kt",
+    "implementation/apple/Sources/BookingRemindersRawSettings.swift",
+    "implementation/web/settings.ts"
+  ],
+  "text": {
+    "purpose": "`booking-reminders` reminds a customer of each confirmed booking with a local notification on their own iPhone, iPad, Mac or Android device, so no server sends anything. One plan decides the reminders on every platform: for each confirmed booking and each lead time, a reminder at the start less the lead time, leaving out times already past and bookings in any other state, the soonest 60 only (iOS keeps at most 64 pending notifications for an app), in time order. The plan is written in TypeScript, Swift and Kotlin and each language's check runs the same fixtures. On Apple devices `BookingReminders` schedules it with `UNUserNotificationCenter`; on Android with `AlarmManager`, showing each reminder through `NotificationManager` and scheduling the kept reminders again after a restart. The website uses the plan only (an email reminder would need scheduled jobs on the server). The component never talks to a server: the application passes in the bookings its server answered and the texts in the customer's language. Not on Apple TV, which has no notification texts.",
+    "userInputs": "`firstLeadMinutes` (default 1440, a day) and `secondLeadMinutes` (default 120, two hours): how long before a booking each reminder appears, from 1 to 40320 minutes (four weeks); 0 turns one off. Two settings rather than one list, since no clod string grammar holds a value such as `1440 120`.",
+    "integration": "Apple: `let reminders = BookingReminders(leadMinutes: try BookingRemindersSettings.installed().leadMinutes)`; ask once with `try await reminders.authorize()` (after the first booking, not at launch); after every change to the wallet's bookings call `try await reminders.replaceAll(bookings) { reminder in ReminderText(title:body:) }` with `ReminderBooking(id:status:startsAt:)` from each booking's answer; call `await reminders.cancel(bookingId:)` when the customer cancels. A tapped reminder carries the booking id in `userInfo[\"bookingId\"]`. Android: `BookingReminders(context, BookingRemindersSettings.installed().leadMinutes, channelName = <text>)`, then the same `replaceAll` and `cancel`; the application asks for `POST_NOTIFICATIONS` on Android 13 and later and adds the lines of `android/src/main/AndroidManifest.xml` (the receiver with `BOOT_COMPLETED` and `MY_PACKAGE_REPLACED`, and the `RECEIVE_BOOT_COMPLETED` permission) to its manifest, since android-host joins only a component's sources and resources; a tapped reminder opens the launch activity with the extra `BookingReminders.EXTRA_BOOKING_ID`. Web: `reminderPlan(bookings, leadMinutes(installedSettings()), new Date())` shows what the apps would send.",
+    "infrastructure": "No service, account or network. Reminders live in the device's notification scheduler; on Android the reminders and their texts are also kept in the application's private preferences (`com.clodhub.reminders`) until shown.",
+    "verification": "Required-local: `node --test tests/web.test.ts` runs the shared fixtures (`tests/fixtures/reminder-plans.json`: 11 plans, 11 settings, 3 reminder ids), the three settings templates (TypeScript, Swift and Kotlin), the refusals of programming mistakes, and the example. Platform: `python3 tests/native.py apple` compiles the Swift with `tests/apple/main.swift` for this Mac and runs the same fixtures and `BookingReminders` against a notification center double (authorization, scheduling with time-interval triggers, stale requests removed while the application's own stay, cancel of pending and delivered reminders), then type-checks the sources for the iOS simulator, Mac Catalyst and the Apple TV simulator (where `BookingReminders` is left out). `python3 tests/native.py android` builds `tests/android/gradle` with Gradle: every Kotlin source, `BookingReminders` and its receiver compiled against the Android SDK's `android.jar` (platform 36), then runs the same fixtures and the kept-reminder text on the JVM; it needs the Android SDK (found through `sdkmanager`) and downloads the Kotlin Gradle plugin when Gradle's cache lacks it. No notification is shown by any check: the system schedulers run only in the application.",
+    "scenarios": "A customer books a Relaxing Massage at Example Studio for 1 March at 09:00 (Madrid). The app schedules a reminder for 28 February at 09:00 and one for 1 March at 07:00. The customer cancels: both disappear. The phone restarts the evening before: on Android the receiver schedules the morning reminder again. An owner who wants one reminder two days ahead sets `firstLeadMinutes` to 2880 and `secondLeadMinutes` to 0.",
+    "updates": "Patch updates replace the files only. The component keeps no data beyond the scheduled reminders, which the next `replaceAll` rebuilds from the bookings. Removal deletes the files; the application removes its receiver lines and calls `cancel` for each booking first, or the reminders already scheduled still appear."
+  },
+  "agentInstructions": "Select this component for an application whose apps remind customers of their bookings. Set `firstLeadMinutes` and `secondLeadMinutes` from the reminder times the owner chose (0 turns one off). The component has no requirements; the application's booking and wallet screens call it.",
+  "developerInstructions": "Give the reminder texts in the customer's language (the plan's `minutes` tells which reminder it is). On Android add the receiver and the permission of `android/src/main/AndroidManifest.xml` to the application's manifest and ask for `POST_NOTIFICATIONS`; exact alarms need `SCHEDULE_EXACT_ALARM`, which Google Play allows only to alarm and calendar apps, so without it a reminder may come a few minutes late. Call `replaceAll` after every change to the customer's bookings (a new booking, a refresh, a cancellation) and at start.",
+  "suitability": {
+    "format": 1,
+    "jobs": [
+      "booking-reminders"
+    ],
+    "profiles": [
+      {
+        "id": "any",
+        "load": {},
+        "cost": "none",
+        "regions": [
+          "any"
+        ],
+        "compliance": []
+      }
+    ],
+    "notes": "Runs on the customer's device; no provider is involved."
+  },
+  "infrastructure": {
+    "accounts": [],
+    "deployedReason": "No deployed service: notifications scheduled on the customer's device."
+  },
+  "modules": {
+    "web": "web/index.ts",
+    "apple": "apple/Sources",
+    "android": "android/src/main/java"
+  },
+  "licence": "Apache-2.0",
+  "licenceFile": "LICENCE",
+  "noticeFile": "NOTICE",
+  "supportedPlatforms": [
+    "android",
+    "ios",
+    "macos",
+    "web"
+  ],
+  "toolchains": {
+    "android": [
+      {
+        "name": "java",
+        "versionRange": ">=17.0.0 <27.0.0",
+        "probe": [
+          "java",
+          "-version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "--cask",
+            "temurin"
+          ],
+          "windows": [
+            "winget",
+            "install",
+            "--exact",
+            "--id",
+            "EclipseAdoptium.Temurin.21.JDK"
+          ],
+          "linux": [
+            "sudo",
+            "apt-get",
+            "install",
+            "--yes",
+            "openjdk-21-jdk"
+          ]
+        },
+        "manual": null
+      },
+      {
+        "name": "sdkmanager",
+        "versionRange": ">=22.0.0 <23.0.0",
+        "probe": [
+          "sdkmanager",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "--cask",
+            "android-commandlinetools"
+          ],
+          "windows": null,
+          "linux": null
+        },
+        "manual": "Install the Android command-line tools 22.0 (version 23 replaces sdkmanager): on Windows and Linux unpack https://dl.google.com/android/repository/commandlinetools-win-15859902_latest.zip (linux in place of win) as cmdline-tools/latest in the SDK folder and put its bin folder on PATH. Set ANDROID_HOME to the SDK folder, then run sdkmanager --licenses, accept every licence, and run sdkmanager \"platform-tools\" \"platforms;android-36\" \"build-tools;36.0.0\"."
+      }
+    ],
+    "ios": [
+      {
+        "name": "xcodebuild",
+        "versionRange": ">=27.0.0 <28.0.0",
+        "probe": [
+          "xcodebuild",
+          "-version"
+        ],
+        "install": {
+          "macos": null,
+          "windows": null,
+          "linux": null
+        },
+        "manual": "Apple targets build only on macOS. Install Xcode 27 from the Mac App Store, open it once, accept the licence and install the iOS and tvOS simulator platforms it offers."
+      },
+      {
+        "name": "xcodegen",
+        "versionRange": ">=2.46.0 <3.0.0",
+        "probe": [
+          "xcodegen",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "xcodegen"
+          ],
+          "windows": null,
+          "linux": null
+        },
+        "manual": null
+      }
+    ],
+    "macos": [
+      {
+        "name": "xcodebuild",
+        "versionRange": ">=27.0.0 <28.0.0",
+        "probe": [
+          "xcodebuild",
+          "-version"
+        ],
+        "install": {
+          "macos": null,
+          "windows": null,
+          "linux": null
+        },
+        "manual": "Apple targets build only on macOS. Install Xcode 27 from the Mac App Store, open it once, accept the licence and install the iOS and tvOS simulator platforms it offers."
+      },
+      {
+        "name": "xcodegen",
+        "versionRange": ">=2.46.0 <3.0.0",
+        "probe": [
+          "xcodegen",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "xcodegen"
+          ],
+          "windows": null,
+          "linux": null
+        },
+        "manual": null
+      }
+    ],
+    "web": [
+      {
+        "name": "node",
+        "versionRange": ">=26.5.0 <27.0.0",
+        "probe": [
+          "node",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "node"
+          ],
+          "windows": [
+            "winget",
+            "install",
+            "--exact",
+            "--id",
+            "OpenJS.NodeJS"
+          ],
+          "linux": null
+        },
+        "manual": "Without the package manager, install Node 26 from nodejs.org (the installer, or the zip or tar archive with its folder put first on PATH); on Linux also from the NodeSource repository."
+      }
+    ]
+  },
+  "classes": [
+    {
+      "reference": {
+        "name": "pkg:clod/com.clodhub/booking-reminders-class",
+        "version": "1.0.0",
+        "digest": "51563afb9c9301e4ad195718cb8482f26332a54d0a8b4ba246cb8c2d77985345"
+      },
+      "descriptor": {
+        "format": 3,
+        "name": "pkg:clod/com.clodhub/booking-reminders-class",
+        "version": "1.0.0",
+        "title": "Booking reminders",
+        "summary": "Local notifications before each booking, planned the same way on the website, Apple devices and Android, with no server",
+        "category": "communication/notifications",
+        "presentation": "none",
+        "provides": [
+          {
+            "type": "com.clodhub/booking-reminders",
+            "version": "1.0.0",
+            "path": "classes/booking-reminders-class/booking-reminders.json",
+            "modules": {
+              "web": [
+                "web/index.ts"
+              ],
+              "ios": [
+                "apple/Sources"
+              ],
+              "macos": [
+                "apple/Sources"
+              ],
+              "android": [
+                "android/src/main/java"
+              ]
+            }
+          }
+        ],
+        "requires": [],
+        "settings": {
+          "type": "object",
+          "properties": {
+            "firstLeadMinutes": {
+              "type": "integer"
+            },
+            "secondLeadMinutes": {
+              "type": "integer"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "inventory": [
+          {
+            "path": "classes/booking-reminders-class/booking-reminders.json",
+            "digest": "a7bb0ade9f72d5228be9565b97ca64832ba53d555856f06a9b59f5079568c033"
+          },
+          {
+            "path": "classes/booking-reminders-class/check.mjs",
+            "digest": "a2c347ea70e1bfa076b08812452b1d63fa8cd6898091962ed18c6e9d6a8d14a2"
+          },
+          {
+            "path": "classes/booking-reminders-class/runtime.mjs",
+            "digest": "1d85f0dae92d5c6c859cd48a4211a933718ae3e168554a2b00806183c4b661f0"
+          }
+        ],
+        "verification": [
+          {
+            "id": "shared",
+            "root": "package",
+            "argv": [
+              "node",
+              "classes/booking-reminders-class/check.mjs"
+            ],
+            "cwd": ".",
+            "prepare": [],
+            "tools": {
+              "node": "26.5"
+            },
+            "fixtures": [
+              "classes/booking-reminders-class/check.mjs"
+            ],
+            "locks": [],
+            "network": false,
+            "timeoutSeconds": 60,
+            "expectedExit": 0,
+            "scope": "required-local",
+            "requirements": []
+          }
+        ]
+      }
+    }
+  ],
+  "implements": [
+    {
+      "name": "pkg:clod/com.clodhub/booking-reminders-class",
+      "version": "1.0.0",
+      "digest": "51563afb9c9301e4ad195718cb8482f26332a54d0a8b4ba246cb8c2d77985345"
+    }
+  ],
+  "upstream": [],
+  "compatibility": {
+    "runtimes": {
+      "node": ">=26.5.0 <27.0.0",
+      "swift": "=6.4.2",
+      "ios": ">=17.0.0",
+      "macos": ">=14.0.0",
+      "kotlin": "=2.4.21",
+      "java": ">=17.0.0 <27.0.0",
+      "android": ">=8.0.0"
+    },
+    "frameworks": {},
+    "dependencies": [],
+    "styles": {
+      "scope": "none",
+      "namespaces": [],
+      "conflicts": []
+    }
+  },
+  "maintenance": {
+    "owners": [
+      "Level N Ltd"
+    ],
+    "contact": "https://github.com/clodhub/booking-reminders/issues",
+    "repository": "https://github.com/clodhub/booking-reminders",
+    "updates": {
+      "source": "https://github.com/clodhub/booking-reminders/releases",
+      "strategy": "manual"
+    }
+  },
+  "release": {
+    "channel": "features",
+    "fixes": []
+  },
+  "images": [],
+  "vulnerabilityWaivers": []
+}
