@@ -3,7 +3,7 @@
 ## For the agent
 Select this component for an application whose apps remind customers of their bookings. Set `firstLeadMinutes` and `secondLeadMinutes` from the reminder times the owner chose (0 turns one off). The component has no requirements; the application's booking and wallet screens call it.
 
-- Select package `pkg:clod/com.clodhub/booking-reminders` version `0.1.0`.
+- Select package `pkg:clod/com.clodhub/booking-reminders` version `0.2.0`.
 - Settings to configure:
   - `firstLeadMinutes` (integer; optional; default `1440`)
   - `secondLeadMinutes` (integer; optional; default `120`)

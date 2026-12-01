@@ -23,7 +23,7 @@
 <text xml:space="preserve" text-anchor="start" x="53.88" y="-191.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Component | Example definition</text>
 <text xml:space="preserve" text-anchor="start" x="82.75" y="-181.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Booking reminders</text>
 <text xml:space="preserve" text-anchor="start" x="34.38" y="-171.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">pkg:clod/com.clodhub/booking&#45;reminders</text>
-<text xml:space="preserve" text-anchor="start" x="74.5" y="-161.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Example version 0.1.0</text>
+<text xml:space="preserve" text-anchor="start" x="74.5" y="-161.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Example version 0.2.0</text>
 <text xml:space="preserve" text-anchor="start" x="9" y="-133" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#edf2fa">INPUTS</text>
 <text xml:space="preserve" text-anchor="start" x="179" y="-133" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#edf2fa">OUTPUTS</text>
 <polygon fill="#222b3a" stroke="none" points="3,-53 3,-123 66.5,-123 66.5,-53 3,-53"/>

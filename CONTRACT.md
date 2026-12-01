@@ -52,7 +52,7 @@ Required-local: `node --test tests/web.test.ts` runs the shared fixtures (`tests
 - `python3 tests/native.py android` (android, platform; tools: python3 3.12, gradle 9.5, java 26.0, sdkmanager 22.0)
 
 ## Scenarios and presentation
-A customer books a Relaxing Massage at Example Studio for 1 March at 09:00 (Madrid). The app schedules a reminder for 28 February at 09:00 and one for 1 March at 07:00. The customer cancels: both disappear. The phone restarts the evening before: on Android the receiver schedules the morning reminder again. An owner who wants one reminder two days ahead sets `firstLeadMinutes` to 2880 and `secondLeadMinutes` to 0.
+A customer books Example service 1 at Example Shop for 1 March at 09:00 (Madrid). The app schedules a reminder for 28 February at 09:00 and one for 1 March at 07:00. The customer cancels: both disappear. The phone restarts the evening before: on Android the receiver schedules the morning reminder again. An owner who wants one reminder two days ahead sets `firstLeadMinutes` to 2880 and `secondLeadMinutes` to 0.
 
 ## Updates and removal
 Patch updates replace the files only. The component keeps no data beyond the scheduled reminders, which the next `replaceAll` rebuilds from the bookings. Removal deletes the files; the application removes its receiver lines and calls `cancel` for each booking first, or the reminders already scheduled still appear.

@@ -90,7 +90,7 @@ test("the plan refuses what only a programming mistake gives, and leaves its arg
   assert.deepEqual(leads, [1440, 120]);
 });
 
-test("the example builds Example Studio's reminders in the customer's language", () => {
+test("the example builds Example Shop's reminders in the customer's language", () => {
   const reminders = upcomingReminders([
     { id: "6a1f00000000000000000003", status: "confirmed", startsAt: "2027-03-01T08:00:00.000Z" },
     { id: "6a1f00000000000000000005", status: "cancelled", startsAt: "2027-03-02T08:00:00.000Z" },

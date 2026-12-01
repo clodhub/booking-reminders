@@ -74,27 +74,27 @@ check(await reminders.canNotify(), "allowed")
 
 let other = UNNotificationRequest(identifier: "promotion-7", content: UNMutableNotificationContent(), trigger: nil)
 center.pending = [other, UNNotificationRequest(identifier: "booking-gone-120", content: UNMutableNotificationContent(), trigger: nil)]
-let massage = ReminderBooking(id: "6a1f00000000000000000003", status: "confirmed", startsAt: instant("2027-03-01T08:00:00.000Z"))
-let facial = ReminderBooking(id: "6a1f00000000000000000004", status: "confirmed", startsAt: instant("2027-02-25T16:30:00.000Z"))
-let plan = try await reminders.replaceAll([massage, facial]) { reminder in
-    ReminderText(title: "Example Studio", body: reminder.minutes == 1440 ? "Tomorrow: your booking" : "In two hours: your booking")
+let bookingA = ReminderBooking(id: "6a1f00000000000000000003", status: "confirmed", startsAt: instant("2027-03-01T08:00:00.000Z"))
+let bookingB = ReminderBooking(id: "6a1f00000000000000000004", status: "confirmed", startsAt: instant("2027-02-25T16:30:00.000Z"))
+let plan = try await reminders.replaceAll([bookingA, bookingB]) { reminder in
+    ReminderText(title: "Example Shop", body: reminder.minutes == 1440 ? "Tomorrow: your booking" : "In two hours: your booking")
 }
 check(plan.map(\.id) == ["booking-6a1f00000000000000000004-1440", "booking-6a1f00000000000000000004-120",
                          "booking-6a1f00000000000000000003-1440", "booking-6a1f00000000000000000003-120"], "plan \(plan.map(\.id))")
 check(center.pending.map(\.identifier).sorted() == (plan.map(\.id) + ["promotion-7"]).sorted(), "stale booking reminders go, others stay")
 let first = center.pending.first { $0.identifier == "booking-6a1f00000000000000000004-1440" }!
-check(first.content.title == "Example Studio" && first.content.body == "Tomorrow: your booking", "texts come from the application")
-check(first.content.userInfo[BookingReminders.userInfoBookingKey] as? String == facial.id, "the booking id travels with the notification")
+check(first.content.title == "Example Shop" && first.content.body == "Tomorrow: your booking", "texts come from the application")
+check(first.content.userInfo[BookingReminders.userInfoBookingKey] as? String == bookingB.id, "the booking id travels with the notification")
 let interval = (first.trigger as! UNTimeIntervalNotificationTrigger).timeInterval
 check(interval == instant("2027-02-24T16:30:00.000Z").timeIntervalSince(now) && !first.trigger!.repeats, "fires once, at the planned instant")
 
-let cancelledFacial = ReminderBooking(id: facial.id, status: "cancelled", startsAt: facial.startsAt)
-try await reminders.replaceAll([massage, cancelledFacial]) { _ in ReminderText(title: "t", body: "b") }
+let cancelledB = ReminderBooking(id: bookingB.id, status: "cancelled", startsAt: bookingB.startsAt)
+try await reminders.replaceAll([bookingA, cancelledB]) { _ in ReminderText(title: "t", body: "b") }
 check(center.pending.map(\.identifier).sorted() == ["booking-6a1f00000000000000000003-120", "booking-6a1f00000000000000000003-1440", "promotion-7"],
       "a cancelled booking's reminders go at the next replaceAll")
 
 center.delivered = ["booking-6a1f00000000000000000003-1440", "booking-6a1f00000000000000000003-1440x", "promotion-7"]
-await reminders.cancel(bookingId: massage.id)
+await reminders.cancel(bookingId: bookingA.id)
 check(center.pending.map(\.identifier) == ["promotion-7"], "cancel removes the booking's pending reminders")
 check(center.delivered == ["booking-6a1f00000000000000000003-1440x", "promotion-7"], "cancel removes the booking's delivered reminders only")
 assertions += 10

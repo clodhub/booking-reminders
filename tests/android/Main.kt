@@ -64,7 +64,7 @@ fun main() {
 
     // The kept list survives a restart: texts keep their line breaks and lose only control characters.
     val kept = listOf(
-        ScheduledReminder("booking-a-1440", "a", Instant.parse("2027-02-28T08:00:00Z"), "Example Studio", "Mañana a las 09:00:\nMasaje Relajante"),
+        ScheduledReminder("booking-a-1440", "a", Instant.parse("2027-02-28T08:00:00Z"), "Example Shop", "Mañana a las 09:00:\nServicio de ejemplo 1"),
         ScheduledReminder("booking-b-120", "b", Instant.parse("2027-02-21T08:00:00Z"), "Tab\there", "Bell\u0007 and \u001Eseparators\u001F"),
     )
     val decoded = ScheduledReminders.decode(ScheduledReminders.encode(kept))
